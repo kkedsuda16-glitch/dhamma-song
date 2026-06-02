@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>หลักธรรมสร้างเพลง — ม.1</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#FFF5F8;font-family:'Sarabun',sans-serif;min-height:100vh;padding:12px}
+@import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap');
+@keyframes bounceIn{0%{opacity:0;transform:scale(.8)}70%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes popIn{0%{transform:scale(.5);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.bi{animation:bounceIn .45s cubic-bezier(.36,.07,.19,.97) both}
+.su{animation:slideUp .35s ease both}
+
+.wrap{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.screen{display:none}
+.screen.on{display:flex;flex-direction:column;gap:14px}
+
+.topbar{background:#fff;border:2px solid #F4C0D1;border-radius:50px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(212,83,126,.1)}
+.stars-row{display:flex;gap:5px}
+.star{width:26px;height:26px;border-radius:50%;border:2px solid #F4C0D1;display:flex;align-items:center;justify-content:center;font-size:13px;color:#F4C0D1;transition:all .35s;background:#fff}
+.star.lit{background:#D4537E;border-color:#D4537E;color:#fff;animation:popIn .3s ease}
+.pbar{flex:1;height:10px;background:#FEF0F5;border-radius:5px;border:1.5px solid #F4C0D1;overflow:hidden}
+.pfill{height:100%;background:linear-gradient(90deg,#D4537E,#ED93B1);border-radius:5px;transition:width .5s ease}
+.steppill{background:#D4537E;color:#fff;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;white-space:nowrap}
+
+.hero{background:#fff;border:2.5px solid #CECBF6;border-radius:24px;padding:1.5rem 1.25rem;text-align:center;box-shadow:0 4px 16px rgba(127,119,221,.12)}
+.hero-icon{font-size:54px;color:#7F77DD;animation:floatY 3s ease-in-out infinite;display:block;margin-bottom:.5rem}
+.hero-title{font-size:24px;font-weight:700;color:#26215C;line-height:1.35}
+.hero-sub{font-size:14px;color:#7F77DD;margin-top:6px;line-height:1.7}
+.badge-row{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:.875rem}
+.badge{font-size:11px;font-weight:500;padding:4px 12px;border-radius:20px}
+
+.step-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scard{border-radius:18px;padding:1.125rem .875rem;text-align:center;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.scard-icon{font-size:30px;margin-bottom:8px;display:block}
+.scard-num{font-size:11px;font-weight:500;opacity:.65;margin-bottom:2px}
+.scard-txt{font-size:14px;font-weight:600}
+
+.section-card{border-radius:20px;padding:1.25rem;border:2.5px solid transparent;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.sec-head{font-size:16px;font-weight:700;margin-bottom:.375rem;display:flex;align-items:center;gap:8px}
+.sec-hint{font-size:13px;opacity:.8;margin-bottom:.875rem;line-height:1.6}
+
+.lbl{font-size:12px;font-weight:600;margin-bottom:5px;margin-top:.875rem}
+.inp{width:100%;font-size:14px;padding:12px 13px;border-radius:12px;border:2px solid #D3D1C7;background:#fff;color:#2C2C2A;font-family:'Sarabun',sans-serif;transition:border-color .2s;line-height:1.5}
+.inp:focus{outline:none;border-color:#7F77DD;box-shadow:0 0 0 3px rgba(127,119,221,.15)}
+textarea.inp{resize:none}
+
+.noble-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:.625rem}
+.nbox{border-radius:14px;padding:.875rem;border:2px solid transparent}
+.nt{font-size:11px;font-weight:600;margin-bottom:6px;display:flex;align-items:center;gap:4px}
+.nbox textarea{width:100%;font-size:13px;padding:8px 9px;border-radius:8px;border:1.5px solid rgba(0,0,0,.12);background:rgba(255,255,255,.75);color:inherit;resize:none;font-family:'Sarabun',sans-serif;line-height:1.5}
+.nbox textarea:focus{outline:none;border-color:rgba(0,0,0,.3)}
+
+.tag-wrap{display:flex;flex-wrap:wrap;gap:6px;min-height:40px;padding:8px 10px;border-radius:12px;border:2px dashed #D3D1C7;background:#FAFAFA}
+.tag{font-size:12px;padding:6px 13px;border-radius:20px;cursor:pointer;font-weight:500;transition:all .18s;user-select:none;border:2px solid transparent}
+.tag.off{background:#fff;color:#5F5E5A;border-color:#D3D1C7}
+.tag.on{transform:scale(1.05)}
+
+.add-row{display:flex;gap:6px;margin-top:8px}
+.add-row .inp{flex:1;padding:10px 11px;font-size:13px}
+.add-btn{padding:10px 15px;border-radius:10px;font-size:16px;font-weight:700;border:2px solid #D3D1C7;background:#fff;cursor:pointer;color:#534AB7;transition:all .15s}
+.add-btn:active{transform:scale(.92)}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:14px 22px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;border:2px solid #D3D1C7;background:#fff;color:#2C2C2A;transition:all .18s;width:100%;font-family:'Sarabun',sans-serif}
+.btn:active{transform:scale(.96)}
+.btn.prime{background:#534AB7;color:#fff;border-color:#534AB7;box-shadow:0 4px 12px rgba(83,74,183,.3)}
+.btn.pink{background:#D4537E;color:#fff;border-color:#D4537E;box-shadow:0 4px 12px rgba(212,83,126,.3)}
+.btn.ghost{background:transparent;border-color:#D3D1C7;color:#888780;width:auto;padding:12px 16px}
+.btn-row{display:flex;gap:8px;align-items:center}
+.btn-row .btn{flex:1}
+
+.prompt-box{background:#F8F5FF;border:2px solid #CECBF6;border-radius:14px;padding:1rem;font-size:13px;line-height:1.8;color:#2C2C2A;white-space:pre-wrap;word-break:break-word;margin-top:6px}
+
+.finish{background:#fff;border:2.5px solid #5DCAA5;border-radius:24px;padding:1.5rem;text-align:center;box-shadow:0 4px 16px rgba(29,158,117,.12)}
+.trophy{font-size:52px;display:block;animation:floatY 2s ease-in-out infinite;color:#1D9E75}
+.finish-title{font-size:21px;font-weight:700;color:#085041;margin-top:.5rem}
+.finish-sub{font-size:14px;color:#0F6E56;margin-top:6px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<div class="topbar">
+  <div class="stars-row">
+    <div class="star" id="st0"><i class="ti ti-star" style="font-size:11px"></i></div>
+    <div class="star" id="st1"><i class="ti ti-star" style="font-size:11px"></i></div>
+    <div class="star" id="st2"><i class="ti ti-star" style="font-size:11px"></i></div>
+    <div class="star" id="st3"><i class="ti ti-star" style="font-size:11px"></i></div>
+  </div>
+  <div class="pbar"><div class="pfill" id="prog" style="width:0%"></div></div>
+  <div class="steppill" id="spill">เริ่มต้น</div>
+</div>
+
+<!-- หน้าแรก -->
+<div class="screen on" id="s0">
+  <div class="hero bi">
+    <i class="hero-icon ti ti-music"></i>
+    <div class="hero-title">หลักธรรมสร้างเพลง</div>
+    <div class="hero-sub">เรียนอริยสัจ 4 แล้วสร้างเพลงด้วย Suno AI<br>ทำกิจกรรม 4 ขั้น รับ Prompt พร้อมใช้!</div>
+    <div class="badge-row">
+      <span class="badge" style="background:#EEEDFE;color:#3C3489">อริยสัจ 4</span>
+      <span class="badge" style="background:#E1F5EE;color:#085041">หลักธรรม</span>
+      <span class="badge" style="background:#FAEEDA;color:#633806">Suno AI</span>
+      <span class="badge" style="background:#FBEAF0;color:#72243E">ม.1</span>
+    </div>
+  </div>
+  <div class="step-grid">
+    <div class="scard su" style="background:#EEEDFE;border-color:#CECBF6;animation-delay:.06s">
+      <span class="scard-icon" style="color:#7F77DD"><i class="ti ti-mood-sad"></i></span>
+      <div class="scard-num" style="color:#534AB7">ขั้นที่ 1</div>
+      <div class="scard-txt" style="color:#26215C">วิเคราะห์อริยสัจ 4</div>
+    </div>
+    <div class="scard su" style="background:#E1F5EE;border-color:#9FE1CB;animation-delay:.12s">
+      <span class="scard-icon" style="color:#1D9E75"><i class="ti ti-book"></i></span>
+      <div class="scard-num" style="color:#0F6E56">ขั้นที่ 2</div>
+      <div class="scard-txt" style="color:#04342C">เชื่อมหลักธรรม</div>
+    </div>
+    <div class="scard su" style="background:#FAEEDA;border-color:#FAC775;animation-delay:.18s">
+      <span class="scard-icon" style="color:#BA7517"><i class="ti ti-tags"></i></span>
+      <div class="scard-num" style="color:#854F0B">ขั้นที่ 3</div>
+      <div class="scard-txt" style="color:#412402">เลือก Keywords</div>
+    </div>
+    <div class="scard su" style="background:#FBEAF0;border-color:#F4C0D1;animation-delay:.24s">
+      <span class="scard-icon" style="color:#D4537E"><i class="ti ti-sparkles"></i></span>
+      <div class="scard-num" style="color:#993556">ขั้นที่ 4</div>
+      <div class="scard-txt" style="color:#4B1528">รับ Prompt AI</div>
+    </div>
+  </div>
+  <button class="btn pink bi" onclick="go(1)" style="font-size:16px;padding:16px">
+    <i class="ti ti-rocket"></i> เริ่มกิจกรรมเลย!
+  </button>
+</div>
+
+<!-- ขั้น 1 -->
+<div class="screen" id="s1">
+  <div class="section-card su" style="background:#EEEDFE;border-color:#AFA9EC">
+    <div class="sec-head" style="color:#26215C"><i class="ti ti-analyze"></i>ขั้นที่ 1 — อริยสัจ 4</div>
+    <div class="sec-hint" style="color:#534AB7">เลือกปัญหาในชีวิตจริงของเรา แล้ววิเคราะห์ตามหัวข้อด้านล่าง</div>
+    <div class="lbl" style="color:#3C3489">ปัญหาที่ฉันเลือก</div>
+    <input class="inp" id="prob" placeholder="เช่น ความเครียดจากการเรียน" style="border-color:#AFA9EC">
+    <div class="noble-grid">
+      <div class="nbox" style="background:#fff;border-color:#7F77DD">
+        <div class="nt" style="color:#3C3489"><i class="ti ti-mood-sad"></i>ทุกข์</div>
+        <textarea id="tuk" rows="2" placeholder="รู้สึก..."></textarea>
+      </div>
+      <div class="nbox" style="background:#fff;border-color:#5DCAA5">
+        <div class="nt" style="color:#085041"><i class="ti ti-flame"></i>สมุทัย</div>
+        <textarea id="sam" rows="2" placeholder="เกิดจาก..."></textarea>
+      </div>
+      <div class="nbox" style="background:#fff;border-color:#EF9F27">
+        <div class="nt" style="color:#633806"><i class="ti ti-sun"></i>นิโรธ</div>
+        <textarea id="nir" rows="2" placeholder="อยากให้เป็น..."></textarea>
+      </div>
+      <div class="nbox" style="background:#fff;border-color:#85B7EB">
+        <div class="nt" style="color:#0C447C"><i class="ti ti-road"></i>มรรค</div>
+        <textarea id="mar" rows="2" placeholder="จะทำ..."></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn ghost" onclick="go(0)"><i class="ti ti-arrow-left"></i></button>
+    <button class="btn prime" onclick="chk1()">ถัดไป <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ขั้น 2 -->
+<div class="screen" id="s2">
+  <div class="section-card su" style="background:#E1F5EE;border-color:#5DCAA5">
+    <div class="sec-head" style="color:#04342C"><i class="ti ti-book"></i>ขั้นที่ 2 — เชื่อมหลักธรรม</div>
+    <div class="sec-hint" style="color:#0F6E56" id="s2h">หาหลักธรรมที่สอดคล้องกับปัญหาที่เลือก</div>
+    <div class="lbl" style="color:#085041">หลักธรรมที่ตรงกับ <strong>สาเหตุ</strong></div>
+    <input class="inp" id="d1" placeholder="เช่น สัมมาสังกัปปะ — ดำริชอบ" style="border-color:#5DCAA5">
+    <div class="lbl" style="color:#085041">หลักธรรมที่ตรงกับ <strong>แนวทางแก้</strong></div>
+    <input class="inp" id="d2" placeholder="เช่น สัมมาวายามะ — เพียรพยายามพอดี" style="border-color:#5DCAA5">
+    <div class="lbl" style="color:#085041">ข้อคิดที่อยากให้เพลงบอก</div>
+    <textarea class="inp" id="msg" rows="2" placeholder="เช่น ทำดีที่สุดแล้วปล่อยวาง" style="border-color:#5DCAA5"></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn ghost" onclick="go(1)"><i class="ti ti-arrow-left"></i></button>
+    <button class="btn prime" onclick="chk2()">ถัดไป <i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<!-- ขั้น 3 -->
+<div class="screen" id="s3">
+  <div class="section-card su" style="background:#FAEEDA;border-color:#FAC775">
+    <div class="sec-head" style="color:#412402"><i class="ti ti-tags"></i>ขั้นที่ 3 — เลือก Keywords</div>
+    <div class="sec-hint" style="color:#854F0B">กดแท็กที่ชอบ หรือพิมพ์เพิ่มเองได้เลย!</div>
+    <div class="lbl" style="color:#633806">เนื้อหาเพลง (Lyrics)</div>
+    <div class="tag-wrap" id="lyr-w"></div>
+    <div class="add-row">
+      <input class="inp" id="lyr-i" placeholder="เพิ่มคำเอง..." onkeydown="if(event.key==='Enter')aTag('lyr')" style="border-color:#FAC775">
+      <button class="add-btn" onclick="aTag('lyr')">+</button>
+    </div>
+    <div class="lbl" style="color:#633806">อารมณ์เพลง (Mood)</div>
+    <div class="tag-wrap" id="mood-w"></div>
+    <div class="add-row">
+      <input class="inp" id="mood-i" placeholder="เพิ่มอารมณ์..." onkeydown="if(event.key==='Enter')aTag('mood')" style="border-color:#FAC775">
+      <button class="add-btn" onclick="aTag('mood')">+</button>
+    </div>
+    <div class="lbl" style="color:#633806">แนวดนตรี (Genre)</div>
+    <div class="tag-wrap" id="gen-w"></div>
+    <div class="add-row">
+      <input class="inp" id="gen-i" placeholder="เพิ่มแนวดนตรี..." onkeydown="if(event.key==='Enter')aTag('gen')" style="border-color:#FAC775">
+      <button class="add-btn" onclick="aTag('gen')">+</button>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn ghost" onclick="go(2)"><i class="ti ti-arrow-left"></i></button>
+    <button class="btn pink" onclick="chk3()"><i class="ti ti-sparkles"></i> สร้าง Prompt!</button>
+  </div>
+</div>
+
+<!-- ขั้น 4 -->
+<div class="screen" id="s4">
+  <div class="finish bi">
+    <span class="trophy"><i class="ti ti-trophy"></i></span>
+    <div class="finish-title">เยี่ยมมาก! Prompt พร้อมแล้ว</div>
+    <div class="finish-sub">คัดลอกไปวางใน Suno AI<br>แล้วกด Create ได้เลย!</div>
+  </div>
+  <div style="background:#fff;border:2.5px solid #CECBF6;border-radius:20px;padding:1.25rem;display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px rgba(127,119,221,.1)">
+    <div>
+      <div class="lbl" style="color:#534AB7;margin-top:0"><i class="ti ti-music" style="font-size:13px;margin-right:4px"></i>Style of Music</div>
+      <div class="prompt-box" id="sout"></div>
+    </div>
+    <div>
+      <div class="lbl" style="color:#534AB7"><i class="ti ti-file-text" style="font-size:13px;margin-right:4px"></i>Song Description</div>
+      <div class="prompt-box" id="tout"></div>
+    </div>
+  </div>
+  <button class="btn prime" onclick="cp()" id="cpbtn" style="font-size:15px;padding:15px">
+    <i class="ti ti-copy"></i> คัดลอก Prompt ทั้งหมด
+  </button>
+  <div class="btn-row" style="gap:10px">
+    <button class="btn ghost" onclick="go(3)" style="flex:1"><i class="ti ti-arrow-left"></i> แก้ไข</button>
+    <button class="btn ghost" onclick="rst()" style="flex:1"><i class="ti ti-refresh"></i> เริ่มใหม่</button>
+  </div>
+</div>
+
+</div>
+<script>
+const K={
+  lyr:{it:['ความเครียด','ความพยายาม','ปล่อยวาง','ความหวัง','กำลังใจ','stress','let go','hope'],sl:new Set(),bg:'#EEEDFE',tx:'#3C3489',bd:'#AFA9EC'},
+  mood:{it:['เศร้า','ปลุกใจ','สงบ','อบอุ่น','hopeful','melancholic','uplifting','calm'],sl:new Set(),bg:'#FBEAF0',tx:'#72243E',bd:'#ED93B1'},
+  gen:{it:['Pop','Lo-fi','Acoustic','Rock','Ballad','R&B','Folk'],sl:new Set(),bg:'#E1F5EE',tx:'#085041',bd:'#5DCAA5'}
+};
+function rKw(t){
+  const c=K[t],el=document.getElementById(t+'-w');el.innerHTML='';
+  c.it.forEach(w=>{
+    const on=c.sl.has(w),d=document.createElement('span');
+    d.className='tag '+(on?'on':'off');
+    if(on)d.style.cssText='background:'+c.bg+';color:'+c.tx+';border-color:'+c.bd;
+    d.textContent=(on?'✓ ':'')+w;
+    d.onclick=()=>{on?c.sl.delete(w):c.sl.add(w);rKw(t)};
+    el.appendChild(d);
+  });
+}
+function aTag(t){
+  const i=document.getElementById(t+'-i'),v=i.value.trim();
+  if(v){if(!K[t].it.includes(v))K[t].it.push(v);K[t].sl.add(v);rKw(t);}
+  i.value='';
+}
+function gStyle(){return([...K.gen.sl].join(', ')||'Pop')+', '+([...K.mood.sl].join(', ')||'hopeful')+', Thai lyrics';}
+function gTopic(){
+  const p=document.getElementById('prob').value.trim()||'';
+  const d1=document.getElementById('d1').value.trim()||'';
+  const d2=document.getElementById('d2').value.trim()||'';
+  const mg=document.getElementById('msg').value.trim()||'ทำดีที่สุดแล้วปล่อยวาง';
+  const lyr=[...K.lyr.sl].join(', ');
+  return'แต่งเพลงภาษาไทยเกี่ยวกับ "'+p+'"'+(lyr?'\nที่สะท้อนความรู้สึก '+lyr:'')+(d1?'\nโดยใช้หลักธรรม '+d1:'')+(d2?' และ '+d2:'')+'\nจบด้วยข้อคิดว่า "'+mg+'"';
+}
+const LABS=['เริ่มต้น','ขั้นที่ 1','ขั้นที่ 2','ขั้นที่ 3','สำเร็จ!'];
+let cur=0;
+function go(n){
+  document.getElementById('s'+cur).classList.remove('on');cur=n;
+  document.getElementById('s'+n).classList.add('on');
+  document.getElementById('prog').style.width=(n/4*100)+'%';
+  document.getElementById('spill').textContent=LABS[n];
+  for(let i=0;i<4;i++){
+    const s=document.getElementById('st'+i);
+    if(i<n){s.classList.add('lit');s.innerHTML='<i class="ti ti-check" style="font-size:11px"></i>';}
+    else{s.classList.remove('lit');s.innerHTML='<i class="ti ti-star" style="font-size:11px"></i>';}
+  }
+  if(n===2){const p=document.getElementById('prob').value.trim();document.getElementById('s2h').textContent=p?'ปัญหาของคุณ: "'+p+'"':'';}
+  if(n===4){document.getElementById('sout').textContent=gStyle();document.getElementById('tout').textContent=gTopic();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function chk1(){if(!document.getElementById('prob').value.trim()){alert('อย่าลืมระบุปัญหาก่อนนะ!');return;}go(2);}
+function chk2(){if(!document.getElementById('d1').value.trim()){alert('ใส่หลักธรรมอย่างน้อย 1 ข้อนะ!');return;}go(3);}
+function chk3(){if(K.lyr.sl.size+K.mood.sl.size+K.gen.sl.size===0){alert('เลือก Keyword อย่างน้อย 1 คำนะ!');return;}go(4);}
+function cp(){
+  const txt='Style of Music:\n'+gStyle()+'\n\nSong Description:\n'+gTopic();
+  if(navigator.clipboard){navigator.clipboard.writeText(txt);}
+  else{const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);}
+  const b=document.getElementById('cpbtn');
+  b.innerHTML='<i class="ti ti-check"></i> คัดลอกแล้ว!';b.style.background='#0F6E56';b.style.borderColor='#0F6E56';
+  setTimeout(()=>{b.innerHTML='<i class="ti ti-copy"></i> คัดลอก Prompt ทั้งหมด';b.style.background='';b.style.borderColor='';},2500);
+}
+function rst(){
+  ['prob','tuk','sam','nir','mar','d1','d2','msg'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  ['lyr','mood','gen'].forEach(t=>{K[t].sl.clear();rKw(t);});go(0);
+}
+['lyr','mood','gen'].forEach(rKw);
+</script>
+</body>
+</html>
